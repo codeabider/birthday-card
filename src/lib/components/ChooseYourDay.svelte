@@ -1,10 +1,12 @@
 <script>
 	import {getContext, onDestroy, onMount, untrack} from 'svelte';
+	import {base} from '$app/paths';
 	import {NAVIGATION_CONTEXT} from '$lib/flow.svelte.js';
 
 	let {onProgress, initialChoices = {}} = $props();
 	const choicesAtStart = untrack(() => initialChoices);
 	const nav = getContext(NAVIGATION_CONTEXT);
+	const BASE = base.endsWith('/') ? base : `${base}/`;
 
 	const KEYS = ['s0', 's1', 's2', 's3'];
 	const hasAllChoices = (value) => KEYS.every((key) => Number.isInteger(value[key]));
@@ -159,6 +161,9 @@
 	<span class="sparkle s3">✧</span>
 	<span class="balloon b1">🎈</span>
 	<span class="balloon b2">🎈</span>
+	<img class="deco d1" src="{BASE}decor/friends-door-frame.png" alt="" aria-hidden="true" draggable="false" />
+	<img class="deco d2" src="{BASE}decor/heisenberg-portrait.png" alt="" aria-hidden="true" draggable="false" />
+	<img class="deco d3" src="{BASE}decor/dunder-mifflin.png" alt="" aria-hidden="true" draggable="false" />
 
 	{#if !showingResult}
 		{#if intro}
@@ -329,6 +334,16 @@
 		92% { opacity: 0.8; }
 		100% { transform: translateY(-112vh) rotate(5deg); opacity: 0; }
 	}
+
+	.deco {
+		position: absolute; height: auto; opacity: 0.6;
+		animation: rise 12s ease-in infinite;
+		pointer-events: none;
+		filter: drop-shadow(0 12px 20px rgba(91, 59, 110, 0.28));
+	}
+	.d1 { left: 6%; width: 172px; animation-delay: -2s; }
+	.d2 { right: 8%; width: 158px; animation-delay: -8s; }
+	.d3 { left: 44%; width: 140px; animation-delay: -4s; }
 
 	.content, .result {
 		position: relative; z-index: 3;
@@ -607,9 +622,10 @@
 	.replan-btn:active { transform: translateY(0) scale(0.97); }
 
 	@media (prefers-reduced-motion: reduce) {
-		.cloud, .sparkle, .balloon, .sun { animation: none !important; }
+		.cloud, .sparkle, .balloon, .sun, .deco { animation: none !important; }
 		.cloud { opacity: 0.5; }
 		.balloon { opacity: 0.3; }
+		.deco { opacity: 0.3; }
 		.option { transition: none; }
 		.option:hover { transform: none; }
 		.day-row, .cake-pop, .plan-line, .wish-line,
