@@ -45,7 +45,7 @@ reel's last segment in `RetroReel.svelte`; it stays on screen after the reel
 finishes. Wording is built in `src/routes/final/+page.svelte` from
 `flow.choices` (same copy that used to live in the deleted
 `Final.svelte` / `CinematicSky` screen).
-- Reusable via `?for=<name>` (default "Namita") — captions use the persona name.
+- Reusable via `?for=<name>` (default "<name>") — captions use the persona name.
 - Single slide: the reel shows one shot only; drop the image as
   `static/reel-photos/01.png` (a transparent PNG cutout — tried first), falling
   back to `01.jpg`. The scene: big egg at the bottom cracks open in sync while

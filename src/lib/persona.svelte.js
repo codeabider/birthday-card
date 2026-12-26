@@ -1,7 +1,7 @@
 export const persona = $state({
-	name: 'Namita',
-	display: 'Namita',
-	possessive: 'Namita\u2019s',
+	name: '<name>',
+	display: '<name>',
+	possessive: '<name>\u2019s',
 });
 
 export const initPersona = () => {
